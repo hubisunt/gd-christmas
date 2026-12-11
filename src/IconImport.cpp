@@ -267,7 +267,7 @@ void installBundledIcons() {
         log::warn("More Icons no esta cargado; no se instalan los iconos navidenos");
         return;
     }
-    auto resources = Mod::get()->getResourcesDir().toStdPath();
+    auto resources = Mod::get()->getResourcesDir().toStdPath().unwrapOr(fs::path{});
     std::error_code ec;
 
     for (auto const& icon : BUNDLED) {
@@ -308,7 +308,7 @@ void pickAndImportIcon(IconType type) {
         }
         auto picked = std::move(result).unwrap();
         if (!picked) return;
-        auto path = picked->toStdPath();
+        auto path = picked->toStdPath().unwrapOr(fs::path{});
 
         queueInMainThread([path, type] {
             auto res = importImage(path, type);
