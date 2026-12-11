@@ -1,0 +1,27 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Build Windows
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar recursos
+        run: |
+          pip install --quiet pillow
+          python3 tools/make_icons.py resources/icons
+          [ -f resources/menu-music.ogg ] || : > resources/menu-music.ogg
+          ls -la resources resources/icons/*
+
+      - uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          target: win
+          upload: true
