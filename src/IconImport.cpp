@@ -54,7 +54,7 @@ namespace {
     std::optional<fs::path> moreIconsDir() {
         auto mod = Loader::get()->getLoadedMod(MORE_ICONS_ID);
         if (!mod) return std::nullopt;
-        return mod->getConfigDir().toStdPath();
+        return mod->getConfigDir().toStdPath().unwrapOr(fs::path{});
     }
 
     char const* folderFor(IconType type) {
