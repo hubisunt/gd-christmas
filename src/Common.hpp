@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <asp/fs/std.hpp>
 #include <ctime>
 
 namespace xmas {
