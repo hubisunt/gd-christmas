@@ -35,7 +35,7 @@ class $modify(XmasGameManager, GameManager) {
             if (!file.string().empty() && file.exists()) return file.string();
 
             // Sin archivo elegido: la música navideña que viene con el mod.
-            auto bundled = Mod::get()->getResourcesDir().toStdPath() / "menu-music.ogg";
+            auto bundled = Mod::get()->getResourcesDir().toStdPath().unwrapOr(std::filesystem::path{}) / "menu-music.ogg";
             std::error_code ec;
             if (std::filesystem::file_size(bundled, ec) > 1024 && !ec) return bundled.string();
         }
