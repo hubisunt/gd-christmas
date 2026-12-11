@@ -1,0 +1,111 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "hubisunt.gd-christmas",
+    "name": "GD Christmas",
+    "version": "v1.0.0",
+    "developer": "Hubisunt",
+    "description": "Decora de Navidad los menus de GD y permite anadir tus PNG como iconos.",
+    "dependencies": {
+        "hiimjustin000.more_icons": ">=v3.0.0",
+        "geode.node-ids": ">=v1.2.0"
+    },
+    "resources": {
+        "files": [
+            "resources/icons/icon/*",
+            "resources/icons/ball/*",
+            "resources/icons/ship/*",
+            "resources/icons/ufo/*",
+            "resources/icons/wave/*",
+            "resources/menu-music.ogg"
+        ]
+    },
+    "settings": {
+        "decor-title": {
+            "type": "title",
+            "name": "Decoracion"
+        },
+        "only-december": {
+            "name": "Solo en diciembre",
+            "description": "Activa la decoracion y la musica solo durante el mes de diciembre.",
+            "type": "bool",
+            "default": false
+        },
+        "garland": {
+            "name": "Guirnalda de luces",
+            "type": "bool",
+            "default": true
+        },
+        "garland-speed": {
+            "name": "Velocidad del parpadeo",
+            "description": "Segundos entre cada cambio de las luces.",
+            "type": "float",
+            "default": 0.6,
+            "min": 0.15,
+            "max": 2.0,
+            "control": {
+                "slider": true,
+                "slider-step": 0.05
+            }
+        },
+        "snow": {
+            "name": "Nieve cayendo",
+            "description": "No se anade en el menu principal porque GD ya tiene su propia nieve.",
+            "type": "bool",
+            "default": true
+        },
+        "snow-amount": {
+            "name": "Intensidad de la nieve",
+            "type": "string",
+            "default": "Media",
+            "one-of": ["Baja", "Media", "Alta"]
+        },
+        "snow-piles": {
+            "name": "Montones de nieve",
+            "type": "bool",
+            "default": true
+        },
+        "tint": {
+            "name": "Tinte invernal",
+            "type": "bool",
+            "default": true
+        },
+        "hats": {
+            "name": "Gorro de Papa Noel",
+            "description": "Pone un gorro a los iconos del menu principal y del icon kit.",
+            "type": "bool",
+            "default": true
+        },
+        "pause-menus": {
+            "name": "Decorar pausa y fin de nivel",
+            "type": "bool",
+            "default": true
+        },
+        "music-title": {
+            "type": "title",
+            "name": "Musica"
+        },
+        "music-enabled": {
+            "name": "Musica personalizada del menu",
+            "type": "bool",
+            "default": true
+        },
+        "music-file": {
+            "name": "Archivo de musica",
+            "description": "Elige un .ogg o .mp3 para sonar en los menus. Vacio = la musica navidena que trae el mod.",
+            "type": "file",
+            "default": "",
+            "control": {
+                "dialog": "open",
+                "filters": [
+                    {
+                        "description": "Audio",
+                        "files": ["*.ogg", "*.mp3", "*.wav"]
+                    }
+                ]
+            }
+        }
+    }
+}
